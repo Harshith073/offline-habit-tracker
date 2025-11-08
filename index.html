@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Offline habit tracker - Build habits and track daily progress">
+    <title>Offline Habit Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">📊 Habit Tracker</h1>
+            <div class="header-actions">
+                <button id="addHabitBtn" class="btn btn-primary">+ Add Habit</button>
+                <button id="viewToggle" class="btn btn-secondary">📅 Calendar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard View -->
+            <section id="dashboardView" class="view active">
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalHabits">0</div>
+                        <div class="stat-label">Total Habits</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="todayCompleted">0</div>
+                        <div class="stat-label">Completed Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="completionRate">0%</div>
+                        <div class="stat-label">Overall Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="activeStreaks">0</div>
+                        <div class="stat-label">Active Streaks</div>
+                    </div>
+                </div>
+
+                <!-- Today's Date -->
+                <div class="date-header">
+                    <h2 id="todayDate">Today</h2>
+                </div>
+
+                <!-- Habits List -->
+                <div id="habitsList" class="habits-grid">
+                    <!-- Habit cards will be dynamically inserted here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">🎯</div>
+                    <h3>No habits yet</h3>
+                    <p>Start building better habits today!</p>
+                    <button class="btn btn-primary" onclick="document.getElementById('addHabitBtn').click()">
+                        Create Your First Habit
+                    </button>
+                </div>
+            </section>
+
+            <!-- Calendar View -->
+            <section id="calendarView" class="view">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="btn btn-icon">◀</button>
+                    <h2 id="currentMonth">Month Year</h2>
+                    <button id="nextMonth" class="btn btn-icon">▶</button>
+                </div>
+
+                <div class="habit-selector">
+                    <label for="habitSelect">Select Habit:</label>
+                    <select id="habitSelect" class="select-input">
+                        <option value="">All Habits</option>
+                    </select>
+                </div>
+
+                <div id="calendarGrid" class="calendar-grid">
+                    <!-- Calendar will be dynamically generated -->
+                </div>
+
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <span class="legend-color completed"></span>
+                        <span>Completed</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color missed"></span>
+                        <span>Missed</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color future"></span>
+                        <span>Future</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add/Edit Habit Modal -->
+    <div id="habitModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Habit</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="habitForm">
+                <div class="form-group">
+                    <label for="habitName">Habit Name *</label>
+                    <input type="text" id="habitName" class="input" placeholder="e.g., Morning Exercise" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="habitDescription">Description (Optional)</label>
+                    <textarea id="habitDescription" class="input" rows="3" placeholder="Why is this habit important to you?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="habitCategory">Category</label>
+                    <select id="habitCategory" class="select-input">
+                        <option value="health">🏃 Health & Fitness</option>
+                        <option value="productivity">💼 Productivity</option>
+                        <option value="learning">📚 Learning</option>
+                        <option value="mindfulness">🧘 Mindfulness</option>
+                        <option value="social">👥 Social</option>
+                        <option value="creative">🎨 Creative</option>
+                        <option value="other">📌 Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="habitColor">Color</label>
+                    <div class="color-picker">
+                        <input type="radio" name="color" value="#FF6B6B" id="color1" checked>
+                        <label for="color1" style="background: #FF6B6B;"></label>
+
+                        <input type="radio" name="color" value="#4ECDC4" id="color2">
+                        <label for="color2" style="background: #4ECDC4;"></label>
+
+                        <input type="radio" name="color" value="#45B7D1" id="color3">
+                        <label for="color3" style="background: #45B7D1;"></label>
+
+                        <input type="radio" name="color" value="#96CEB4" id="color4">
+                        <label for="color4" style="background: #96CEB4;"></label>
+
+                        <input type="radio" name="color" value="#FFEAA7" id="color5">
+                        <label for="color5" style="background: #FFEAA7;"></label>
+
+                        <input type="radio" name="color" value="#DDA15E" id="color6">
+                        <label for="color6" style="background: #DDA15E;"></label>
+
+                        <input type="radio" name="color" value="#B388EB" id="color7">
+                        <label for="color7" style="background: #B388EB;"></label>
+
+                        <input type="radio" name="color" value="#F38181" id="color8">
+                        <label for="color8" style="background: #F38181;"></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="habitReminder">Daily Reminder</label>
+                    <input type="time" id="habitReminder" class="input">
+                    <small class="form-hint">Set a time to receive a browser notification</small>
+                </div>
+
+                <input type="hidden" id="habitId">
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Delete Habit?</h2>
+                <button class="modal-close" id="closeDeleteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this habit? This action cannot be undone and all progress data will be lost.</p>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="storage.js"></script>
+    <script src="statistics.js"></script>
+    <script src="calendar.js"></script>
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
